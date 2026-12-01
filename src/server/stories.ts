@@ -458,6 +458,8 @@ export function storyRoutes(db: Db, readGitHub: ReadGitHub, fire: LiveFire) {
         db,
         user.userId,
         Number(c.req.param("id")),
+        // Only re-reads GitHub's own state, as the webhook does.
+        "read_only",
       );
       if (!found) return c.json({ error: "Not found" }, 404);
       if (found.story.prNumber === null)
