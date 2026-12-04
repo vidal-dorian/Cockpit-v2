@@ -68,6 +68,9 @@ self.addEventListener("fetch", (event) => {
           event.waitUntil(
             caches.open(CACHE).then((cache) => cache.put(request, copy)),
           );
+        } else if (res.status === 401) {
+          // The session ended without a logout: the next user of this browser must not get its answers offline.
+          event.waitUntil(caches.delete(CACHE));
         }
         return res;
       })

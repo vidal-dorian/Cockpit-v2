@@ -144,6 +144,8 @@ describe("slice 15.2: the devices", () => {
     "https://foo.localhost./x",
     "https://localhost../x",
     "https://100.64.0.1/x",
+    "https://db:5432/x",
+    "https://app/x",
     "not a url",
     "https://",
     "",
