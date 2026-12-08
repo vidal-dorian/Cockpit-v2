@@ -345,6 +345,8 @@ export function launcherRoutes(db: Db, deps: Fire, now: () => number) {
           db,
           userId,
           Number(c.req.param("id")),
+          // Only the caller's own membership row changes.
+          "read_only",
         );
         if (!project) return c.json({ error: "Not found" }, 404);
         const { inLauncher } = c.req.valid("json");
