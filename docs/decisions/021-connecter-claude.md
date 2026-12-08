@@ -69,8 +69,8 @@ Peuvent rester derrière Access : `/oauth/authorize`, `/autoriser`, `/api/oauth/
 Vérification, sans session ni cookie :
 
 ```bash
-curl -i -X POST https://cockpit-v2.dorianvidal.com/mcp
-curl https://cockpit-v2.dorianvidal.com/.well-known/oauth-authorization-server
+curl -i -X POST https://dirigo.dorianvidal.com/mcp
+curl https://dirigo.dorianvidal.com/.well-known/oauth-authorization-server
 ```
 
-Le premier doit répondre `401` avec `WWW-Authenticate: Bearer resource_metadata="https://cockpit-v2.dorianvidal.com/.well-known/oauth-protected-resource"`, le second le JSON de Cockpit (`client_id_metadata_document_supported: true`). Claude garde les métadonnées lues environ 5 minutes : après la correction, attendre un peu avant de réessayer le connecteur.
+Le premier doit répondre `401` avec `WWW-Authenticate: Bearer resource_metadata="https://dirigo.dorianvidal.com/.well-known/oauth-protected-resource"`, le second le JSON de Cockpit (`client_id_metadata_document_supported: true`). Claude garde les métadonnées lues environ 5 minutes : après la correction, attendre un peu avant de réessayer le connecteur.
