@@ -34,7 +34,7 @@ import { archiveProject, type Row, rows, userWithToken } from "./test-mcp.ts";
 // - POST /api/projects/:id/findings/refresh: 401 without a session, 404 { error: "Not found" } for a non-member and an unknown project (no history entry), 409 { error: "project_archived" }
 //   for an archived project (one `refused` entry, detail { reason: "project_archived" }), nothing read from GitHub in those cases.
 // - Reads, in this order of knowledge: `GET /app` and `GET /app/installations/<installationId>` as the App (a JWT, in parallel) give `access` (decision 052 B) and the permissions of the
-//   installation. A tool whose permission (dependabot_alerts, security_events for code scanning, secret_scanning_alerts) the installation lacks is `no_permission`: it is NOT read.
+//   installation. A tool whose permission (vulnerability_alerts, security_events for code scanning, secret_scanning_alerts) the installation lacks is `no_permission`: it is NOT read.
 //   The others are read with the installation token (never the JWT), `state=open`, `per_page=100`, `page=1..10` at most; a 403 or a 404 from GitHub on a tool says it is not enabled
 //   on the repo: `disabled`. Any other failure (including a failure of GET /app or of the installation) is 502 { error: "github_unavailable" }: nothing changes, one `error`
 //   history entry (detail { reason: "error" }), and no text of GitHub anywhere.
@@ -149,7 +149,7 @@ describe("decision 052 C: the permissions and the tools", () => {
   });
 
   it.each([
-    ["dependabot", "dependabot_alerts"],
+    ["dependabot", "vulnerability_alerts"],
     ["code_scanning", "security_events"],
     ["secret_scanning", "secret_scanning_alerts"],
   ] as const)(

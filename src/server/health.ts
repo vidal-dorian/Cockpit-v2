@@ -175,7 +175,7 @@ export function webhookLine(
 
 /** The permissions of decision 052 A, by tool of the alerts. */
 export const ALERT_PERMISSIONS = {
-  dependabot: "dependabot_alerts",
+  dependabot: "vulnerability_alerts",
   code_scanning: "security_events",
   secret_scanning: "secret_scanning_alerts",
 } as const;
