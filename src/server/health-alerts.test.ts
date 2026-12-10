@@ -12,7 +12,7 @@ import { withProject } from "./test-mcp.ts";
 //
 // Pinned where the decision leaves it open (the developer follows these; the web tests of src/web/ProjectPageAlerts.test.tsx use the same):
 // - The order of the lines is claude_md, ci, mcp, agents, [catalog], webhook, github_alerts, updates (the catalog line only for a prepared repo, as before).
-// - `github_alerts` is `{ key: "github_alerts", ok: true, detail: "ok" }` when the App and the installation both have dependabot_alerts, security_events and secret_scanning_alerts
+// - `github_alerts` is `{ key: "github_alerts", ok: true, detail: "ok" }` when the App and the installation both have vulnerability_alerts, security_events and secret_scanning_alerts
 //   (read or write). Red, it is `{ key, ok: false, detail, url }`:
 //   `app_missing_permissions` with `url` the permissions page of the App (`https://github.com/settings/apps/<slug>/permissions`) when `GET /app` lacks one of the three;
 //   `installation_not_approved` with `url` the `html_url` of `GET /app/installations/{id}` when the App has the three and the installation lacks one;
@@ -202,7 +202,7 @@ describe("decision 052 B: the line « Alertes GitHub »", () => {
     expect(lineOf(await health(), "github_alerts")?.ok).toBe(true);
 
     fetchMock.update({
-      installationInfo: { permissions: without("dependabot_alerts") },
+      installationInfo: { permissions: without("vulnerability_alerts") },
     });
 
     expect(lineOf(await health(), "github_alerts")).toMatchObject({

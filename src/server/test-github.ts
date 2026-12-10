@@ -144,7 +144,7 @@ export const ALERT_EVENTS = [
   "secret_scanning_alert",
 ];
 export const ALERT_PERMISSIONS: Record<string, string> = {
-  dependabot_alerts: "read",
+  vulnerability_alerts: "read",
   security_events: "read",
   secret_scanning_alerts: "read",
 };

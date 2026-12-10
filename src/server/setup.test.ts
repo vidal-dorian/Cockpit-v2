@@ -324,7 +324,7 @@ describe("POST /api/setup/start", () => {
       checks: "read",
       statuses: "read",
       actions: "read",
-      dependabot_alerts: "read",
+      vulnerability_alerts: "read",
       security_events: "read",
       secret_scanning_alerts: "read",
       workflows: "write",

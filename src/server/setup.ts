@@ -51,7 +51,7 @@ function manifest(publicUrl: string) {
       statuses: "read",
       actions: "read",
       // Decision 052 A: the alerts of GitHub.
-      dependabot_alerts: "read",
+      vulnerability_alerts: "read",
       security_events: "read",
       secret_scanning_alerts: "read",
       // Decision 067 D: a commit that touches .github/workflows needs it.
